@@ -1,0 +1,25 @@
+@startuml SequenceGetWalletV2
+autonumber
+actor Client
+participant "WalletController" as Ctrl
+participant "GetWalletUseCase" as UC
+participant "WalletWebMapper" as Mapper
+participant "WalletRepository" as Repo
+database "Database" as DB
+
+Client -> Ctrl : GET /api/wallets/{id}
+Ctrl -> UC : execute(id)
+UC -> Repo : findById(id)
+Repo -> DB : SELECT
+DB -> Repo : Data
+Repo -> UC : Wallet (Domain)
+UC -> Ctrl : Optional<Wallet>
+
+alt Portefeuille trouvé
+    Ctrl -> Mapper : toResponse(wallet)
+    Mapper -> Ctrl : WalletResponse (DTO)
+    Ctrl -> Client : 200 OK (RestResponse)
+else Portefeuille introuvable
+    Ctrl -> Client : 404 Not Found (RestResponse Error)
+end
+@enduml
