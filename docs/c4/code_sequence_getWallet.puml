@@ -1,0 +1,62 @@
+@startuml ClassDiagram
+ package "com.ddd.model" {
+    class Wallet {
+        +UUID id
+        +BigDecimal balance
+        +UUID userId
+        +LocalDateTime createdAt
+        +LocalDateTime updatedAt
+    }
+
+ }
+
+ package "com.ddd.controller" {
+    class WalletController {
+        +getWallet(userId: UUID): ResponseEntity<WalletDTO>
+    }
+
+
+ }
+
+ package "com.ddd.dto" {
+    class WalletDTO {
+        +BigDecimal balance
+    }
+
+ }
+ package "com.ddd.mapper" {
+    class WalletMapper {
+        +toDTO(wallet: Wallet): WalletDTO
+        +toEntity(walletDTO: WalletDTO): Wallet
+    }
+
+ }
+ package "com.ddd.validator" {
+    class WalletValidator {
+        +validateGetWalletRequest(userId: UUID): void
+    }   
+ }
+
+ package "com.ddd.service" {
+    class WalletService {
+        +getWalletByUserId(userId: UUID): Wallet
+    }
+
+ }
+ package "com.ddd.repository" {
+    class WalletRepository {
+        +findByUserId(userId: UUID): Optional<Wallet>
+    }
+
+ }
+
+     WalletController --> WalletMapper : utilise
+     WalletController --> WalletValidator : utilise
+     WalletController --> WalletService : utilise
+     WalletMapper --> Wallet : convertit
+     WalletMapper --> WalletDTO : convertit
+     WalletService --> Wallet : utilise
+     WalletService --> WalletRepository : utilise
+     WalletRepository --> Wallet : accède
+@enduml
+

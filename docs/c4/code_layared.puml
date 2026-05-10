@@ -1,0 +1,20 @@
+@startuml Code
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+ package "com.ddd.wallet" {
+     [WalletApplication] <<Application>>
+     [WalletController] <<Controller>>
+     [WalletService] <<Service>>
+     [WalletRepository] <<Repository>>
+     [WalletDTO] <<DTO>>
+     [WalletMapper] <<Mapper>>
+     [WalletValidator] <<Validator>>
+     [WalletControllerAdvice] <<ControllerAdvice>>
+ }
+    Rel(WalletController, WalletService, "Utilise")
+    Rel(WalletService, WalletRepository, "Utilise")
+    Rel(WalletController, WalletDTO, "Utilise")
+    Rel(WalletController, WalletMapper, "Utilise")
+    Rel(WalletController, WalletValidator, "Utilise")
+    Rel(WalletController, WalletControllerAdvice, "Utilise")
+    
+@enduml

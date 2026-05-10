@@ -1,0 +1,9 @@
+@startuml Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+Person(user, "Utilisateur", "Utilisateur du porte-feuille numérique")
+System(system, "Wallet", "Système de gestion de porte-feuille numérique")
+System_Ext(system_sms, "System SMS", "Envoi de SMS pour les notifications aux utilisateurs")
+
+Rel(user, system, "Effectue des transactions et gère son porte-feuille numérique")
+Rel(system, system_sms, "Envoie des notifications par SMS aux utilisateurs")
+@enduml

@@ -1,0 +1,22 @@
+@startuml Component
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+ Container_Boundary(api, "API REST - Couche de service") {
+      Container(dto, "DTO Requête", "Représente les données de la requête pour les opérations de gestion du porte-feuille numérique")
+      Container(validator, "Validateur", "Valide les données de la requête pour les opérations de gestion du porte-feuille numérique")
+      Container(mapper, "Mapper", "Convertit les DTO en entités et vice versa pour les opérations de gestion du porte-feuille numérique")
+      Container(ctrl, "Contrôleur", "Gère les requêtes HTTP pour les opérations de gestion du porte-feuille numérique")
+      Container(ctrlAdvice, "Contrôleur Advice", "Gère les exceptions et les erreurs pour les opérations de gestion du porte-feuille numérique")
+      Container(service, "Service de gestion du porte-feuille numérique", "Fournit des services pour la gestion du porte-feuille numérique")
+      Container(repository, "Repository de gestion du porte-feuille numérique", "Gère l'accès aux données du porte-feuille numérique")
+      Container(db, "Base de données", "Stocke les données des utilisateurs et des transactions")
+
+ }
+ Rel(dto, validator, "Valide les données de la requête pour les opérations de gestion du porte-feuille numérique")
+ Rel(validator, mapper, "Convertit les DTO en entités et vice versa pour les opérations de gestion du porte-feuille numérique")
+ Rel(mapper, ctrl, "Gère les requêtes HTTP pour les opérations de gestion du porte-feuille numérique")
+ Rel(ctrl, service, "Fournit des services pour la gestion du porte-feuille numérique")
+ Rel(service, repository, "Gère l'accès aux données du porte-feuille numérique")
+ Rel(repository, db, "Stocke les données des utilisateurs et des transactions")
+
+@enduml

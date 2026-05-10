@@ -1,0 +1,17 @@
+@startuml Container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+Person(user, "Utilisateur", "Utilisateur du porte-feuille numérique")
+System_Boundary(c1, "Wallet") {
+    Container(front, "Angular", "Interface utilisateur pour gérer le porte-feuille numérique")
+    Container(api, "API REST", "Fournit des services pour la gestion du porte-feuille numérique")
+    Container(db, "Base de données", "Stocke les données des utilisateurs et des transactions")
+    
+}
+System_Ext(system_sms, "System SMS", "Envoi de SMS pour les notifications aux utilisateurs")
+
+Rel(user, front, "Utilise pour gérer son porte-feuille numérique")
+Rel(front, api, "Appelle pour les opérations de gestion du porte-feuille numérique")
+Rel(api, db, "Lit et écrit les données des utilisateurs et des transactions")
+Rel(api, system_sms, "Envoie des notifications par SMS aux utilisateurs")
+
+@enduml
